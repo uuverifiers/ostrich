@@ -236,6 +236,13 @@ object SMTLIBTests extends Properties("SMTLIBTests") {
   property("concat-regex4.smt2 eager") =
     checkFileOpts("tests/concat-regex4.smt2", "sat", "+eager")
 
+  property("regex_range.smt2") =
+    checkFile("tests/regex_range.smt2", "unsat")
+  property("regex_range_2.smt2") =
+    checkFile("tests/regex_range_2.smt2", "sat")
+  property("regex_range_2b.smt2") =
+    checkFile("tests/regex_range_2b.smt2", "unsat")
+
   property("priorityTransducer.smt2") =
     checkFile("tests/priorityTransducer.smt2", "unsat")
   property("priorityTransducer2.smt2") =
@@ -529,4 +536,9 @@ object SMTLIBTests extends Properties("SMTLIBTests") {
     checkFile("tests/str-leq-reflexive.smt2", "sat")
   property("str-leq-reflexive-2") =
     checkFile("tests/str-leq-reflexive-2.smt2", "sat")
+  property("str-leq-antisymm") =
+    checkFileOpts("tests/str-leq-antisymm.smt2", "unknown", "", s"-timeout=$shortTimeout")
+
+  property("str.to_code") =
+    checkFile("tests/str.to_code.smt2", "unsat")
 }

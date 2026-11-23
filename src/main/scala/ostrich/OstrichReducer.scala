@@ -363,7 +363,7 @@ class OstrichReducer protected[ostrich]
                 str.head >= 0 && str.head < theory.alphabetSize)
               rewriteLogging(a, a.last === str.head)
             else
-              a
+              rewriteLogging(a, a.last === -1)
           } else if (a(1).isConstant) {
             a(1).constant match {
               case IdealInt.MINUS_ONE => {

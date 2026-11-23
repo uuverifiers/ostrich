@@ -1,6 +1,6 @@
 /**
  * This file is part of Ostrich, an SMT solver for strings.
- * Copyright (c) 2019-2025 Matthew Hague, Philipp Ruemmer. All rights reserved.
+ * Copyright (c) 2019-2026 Matthew Hague, Philipp Ruemmer. All rights reserved.
  * 
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
@@ -278,6 +278,11 @@ class OstrichPreprocessor(theory : OstrichStringTheory)
           Seq(IFunApp(`str_cons`, Seq(lower, IFunApp(`str_empty`, _))),
               IFunApp(`str_cons`, Seq(upper, IFunApp(`str_empty`, _))))) =>
       re_charrange(lower, upper)
+
+    case (IFunApp(`re_range`, _),
+          Seq(ConcreteString(lower), ConcreteString(upper)))
+        if lower.size != 1 || upper.size != 1 =>
+      re_none()
 
     case (IAtom(`str_is_digit`, _), Seq(str : ITerm)) =>
       str_in_re(str, re_charrange(0x0030, 0x0039))
