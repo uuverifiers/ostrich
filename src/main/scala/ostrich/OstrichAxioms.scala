@@ -1,6 +1,6 @@
 /**
  * This file is part of Ostrich, an SMT solver for strings.
- * Copyright (c) 2024-2025 Matthew Hague, Philipp Ruemmer. All rights reserved.
+ * Copyright (c) 2024-2026 Matthew Hague, Philipp Ruemmer. All rights reserved.
  * 
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions are met:
@@ -48,7 +48,8 @@ class OstrichAxioms(theory : OstrichStringTheory) {
   // Ideally, we just would use theory.order here, but that
   // does not seem to be set up correctly (we are too early?)
   implicit val order : TermOrder =
-    TermOrder.EMPTY.extendPred(List(str_contains, _str_++, _str_replace, _str_replaceall))
+    TermOrder.EMPTY.extendPred(List(str_contains, _str_++, _str_replace,
+                                    _str_replaceall))
 
   private val CSo = CharSort
   private val SSo = StringSort

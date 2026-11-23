@@ -288,10 +288,12 @@ class OstrichStringTheory(transducers : Seq[(String, Transducer)],
     extraExtraFunctions
 
   val (funPredicates, baseAxioms, baseOrder, functionPredicateMap) =
-    Theory.genAxioms(theoryFunctions = functions,
-                     extraPredicates = List(str_in_re_id, agePred))
+    Theory.genAxioms(theoryFunctions =
+                       functions,
+                     extraPredicates =
+                       List(str_in_re_id, agePred) ++ predefPredicates)
   val predicates =
-    predefPredicates ++ funPredicates ++ (transducersWithPreds map (_._2))
+    funPredicates ++ (transducersWithPreds map (_._2))
 
   val functionPredicateMapping =
     for (f <- functions) yield (f, functionPredicateMap(f))
@@ -312,7 +314,7 @@ class OstrichStringTheory(transducers : Seq[(String, Transducer)],
     List(ModuloArithmetic, IntEnumerator) ++
     List(forwardSaturation).filter(_ => theoryFlags.forwardPropagation) ++
     List(backwardsSaturation).filter(_ => theoryFlags.backwardPropagation) ++
-    List(lengthAbstraction, cutSaturation) //, lengthEquations)
+    List(lengthAbstraction, cutSaturation, lengthEquations)
 
   val _str_empty      = functionPredicateMap(str_empty)
   val _str_cons       = functionPredicateMap(str_cons)
@@ -343,10 +345,8 @@ class OstrichStringTheory(transducers : Seq[(String, Transducer)],
   val extraAxioms =
     new OstrichAxioms(this).axioms
 
-  val axioms = extraAxioms
-               //Conjunction.conj(List(
-               //                   relevantFunctionalityAxioms,
-               //                 baseOrder)
+  val axioms = Conjunction.conj(List(relevantFunctionalityAxioms, extraAxioms),
+                                baseOrder)
 
   private val predFunMap =
     (for ((f, p) <- functionPredicateMap) yield (p, f)).toMap

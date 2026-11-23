@@ -46,7 +46,7 @@ import ostrich.automata.AtomicStateAutomaton
 class OstrichAletheTheoryPrinter(theory : OstrichStringTheory)
       extends AletheTheoryPrinter {
   import theory.{FunPred, strDatabase, autDatabase,
-                 str_++, str_in_re_id, agePred}
+                 str_++, str_len, str_in_re_id, agePred}
 
   def printTheoryAtom(a    : Atom,
                       vs   : List[String],
@@ -61,6 +61,14 @@ class OstrichAletheTheoryPrinter(theory : OstrichStringTheory)
         print(" ")
         printStringTerm(a(1), vs, ctxt)
         print("))")
+        true
+      }
+      case FunPred(`str_len`) => {
+        print("(= (str.len ")
+        printStringTerm(a(0), vs, ctxt)
+        print(") ")
+        ctxt.printTerm(a(1), vs)
+        print(")")
         true
       }
       case `str_in_re_id` => {
@@ -179,6 +187,27 @@ class OstrichAletheTheoryPrinter(theory : OstrichStringTheory)
         ctxt.introduceFormulaThroughStep("magic", List(), Some(inference.axiom))
         ctxt.continuePrinting(nextInferences, childCert)
       }
+    }
+  }
+
+  def printTheoryAxiomGroundInst(inference       : GroundInstInference,
+                                 nextInferences  : List[BranchInference],
+                                 nextAssumptions : List[Set[CertFormula]],
+                                 childCert       : Certificate,
+                                 order           : TermOrder,
+                                 ctxt            : AlethePrinterContext):Unit ={
+    // At the moment, we assume that this can only happen for applications of
+    // function axioms.
+    val GroundInstInference(quantifiedFormula, _, _,
+                            dischargedAtoms, result, _) = inference
+
+    if (dischargedAtoms.size == 2) {
+      ctxt.introduceFormulaThroughStep("g_eunif", dischargedAtoms, Some(result))
+    } else {
+      // A proof rule we do not understand, let's invoke magic!
+
+      ctxt.introduceFormulaThroughStep("magic", List(), Some(result))
+      ctxt.continuePrinting(nextInferences, childCert)
     }
   }
 

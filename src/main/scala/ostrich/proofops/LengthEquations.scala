@@ -43,7 +43,9 @@ import ap.terfor.linearcombination.LinearCombination
 import ostrich.{OstrichStringTheory, OFlags, OstrichStringFunctionTranslator}
 
 /**
- * Proof rule to add length equations for string equations with concatenation.
+ * Proof rule to add length equations for string functions. This usually happens
+ * in preprocessing, but when generating proofs we introduce the equations
+ * using explicit proof rules.
  */
 class LengthEquations (
   val theory : OstrichStringTheory
