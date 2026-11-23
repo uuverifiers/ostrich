@@ -57,6 +57,7 @@ class OstrichStringTheoryBuilder extends StringTheoryBuilder {
 
   lazy val name = OstrichStringTheoryBuilder.name
 
+  // TODO: this output should not be produced when using Ostrich as a library
   Console.withOut(Console.err) {
     println
     println("Loading " + name + " " + version +

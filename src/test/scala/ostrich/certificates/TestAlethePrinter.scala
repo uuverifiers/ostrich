@@ -55,10 +55,6 @@ object TestAlethePrinter {
         "automaton aut { init s0; s0 -> s1 [97, 97]; s1 -> s2 [99, 99]; s2 -> s3 [0, 65535]; s3 -> s3 [0, 65535]; accepting s2, s3; };"))
     (or (= w "abd") (= w "abc"))))
 
-; Further assumptions not needed in the proof:
-; --------------------------------------------
-; axioms_0
-
 ; Those formulas are unsatisfiable:
 ; ---------------------------------
 
@@ -160,12 +156,16 @@ class TestAlethePrinter extends Properties("TestAlethePrinter") {
       import p._
 
       setConstructProofs(true)
-      execSMTLIB(input)
+      //execSMTLIB(input)
+
+      val f = extractSMTLIBAssertions(input)
+      for (g <- f)
+        !! (g)
 
 //      ???
-//      println(aletheCertificateAsString())
+//      println(s">>>${aletheCertificateAsString()}<<<")
 
-      ??? == ProverStatus.Valid &&
+      ??? == ProverStatus.Unsat &&
       aletheCertificateAsString() == cert
     }
 
