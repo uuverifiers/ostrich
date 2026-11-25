@@ -85,6 +85,9 @@ object SMTLIBTests extends Properties("SMTLIBTests") {
   property("contains-8.smt2") =
     checkFile("tests/contains-8.smt2", "sat")
 
+  property("kaluza-utm-chain.smt2") =
+    checkFile("tests/kaluza-utm-chain.smt2", "sat")
+
   property("word-equation.smt2") =
     checkFile("tests/word-equation.smt2", "sat")
   property("word-equation-2.smt2") =

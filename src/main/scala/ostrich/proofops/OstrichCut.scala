@@ -70,9 +70,31 @@ class OstrichCut(val theory : OstrichStringTheory)
 
     if (stringVariables.nonEmpty) {
       val rand = Param.RANDOM_DATA_SOURCE(goal.settings)
-      cutForVar(goal, rand.pick(stringVariables))
+      val variable = concatInput(goal).getOrElse(rand.pick(stringVariables))
+      cutForVar(goal, variable)
     } else {
       List()
+    }
+  }
+
+  // Fixing the input of a concatenation chain lets the reducer evaluate
+  // its dependent strings. After a word is excluded, the input has a regex
+  // constraint and the usual variable selection takes over.
+  private def concatInput(goal : Goal) : Option[ConstantTerm] = {
+    val facts = goal.facts.predConj
+    val concats = facts.positiveLitsWithPred(_str_++)
+    val inputs = concats.iterator.flatMap(a => Iterator(a(0), a(1))).toSet
+    val results = concats.iterator.map(_(2)).toSet
+    val sources = (inputs -- results).collect {
+      case SingleTerm(c : ConstantTerm) => c
+    }
+
+    sources.toList match {
+      case List(c) =>
+        val term = LinearCombination(c, goal.order)
+        val constrained = facts.positiveLitsWithPred(str_in_re_id).exists(_.head == term)
+        if (constrained) None else Some(c)
+      case _ => None
     }
   }
 
