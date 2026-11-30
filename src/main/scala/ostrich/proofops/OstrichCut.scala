@@ -77,9 +77,7 @@ class OstrichCut(val theory : OstrichStringTheory)
     }
   }
 
-  // Fixing the input of a concatenation chain lets the reducer evaluate
-  // its dependent strings. After a word is excluded, the input has a regex
-  // constraint and the usual variable selection takes over.
+  // Fixing the sole concat source lets the reducer evaluate dependent strings.
   private def concatInput(goal : Goal) : Option[ConstantTerm] = {
     val facts = goal.facts.predConj
     val concats = facts.positiveLitsWithPred(_str_++)
