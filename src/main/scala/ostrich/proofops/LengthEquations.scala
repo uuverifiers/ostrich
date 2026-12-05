@@ -41,6 +41,7 @@ import ap.terfor.conjunctions.Conjunction
 import ap.terfor.linearcombination.LinearCombination
 
 import ostrich.{OstrichStringTheory, OFlags, OstrichStringFunctionTranslator}
+import ostrich.certificates.ConcatLenAxiomRule
 
 /**
  * Proof rule to add length equations for string functions. This usually happens
@@ -75,7 +76,7 @@ class LengthEquations (
       funTranslator(a) match {
         case Some((preop, args, result)) => {
           def lenVar(argNum: Int) =
-            l(v(argNum))
+            l(v(args.size - argNum))
           val lenAtoms =
             for ((t, n) <- (args ++ List(result)).zipWithIndex)
             yield (_str_len(List(l(t), lenVar(n))) & (lenVar(n) >= 0))
@@ -84,7 +85,8 @@ class LengthEquations (
                                         lenVar(args.size),
                                         order)
           val f = exists(args.size + 1, conj(List(lenRelation) ++ lenAtoms))
-          List(Plugin.AddAxiom(List(a), f, theory))
+          List(Plugin.AddAxiom(List(a), f, theory,
+                               ConcatLenAxiomRule(f, theory)))
         }
         case _ =>
           List()

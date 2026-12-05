@@ -55,3 +55,7 @@ case class EvalRegexRule        (regex    : Formula,
                                  result   : Boolean,
                                  theory   : OstrichStringTheory)
   extends OstrichProofRule
+
+case class ConcatLenAxiomRule   (axiom    : Formula,
+                                 theory   : OstrichStringTheory)
+  extends OstrichProofRule

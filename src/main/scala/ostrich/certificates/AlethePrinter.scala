@@ -181,6 +181,13 @@ class OstrichAletheTheoryPrinter(theory : OstrichStringTheory)
         ctxt.continuePrinting(nextInferences, childCert)
       }
 
+      case ConcatLenAxiomRule(axiom, _) => {
+        val certAxiom = CertFormula(conj(axiom))
+        val cert = findSubCert(certAxiom, nextInferences, childCert)
+        ctxt.introduceFormulaThroughStep("magic", List(), Some(certAxiom))
+        ctxt.continuePrinting(List(), cert)
+      }
+
       case r => {
         // A proof rule we do not understand, let's invoke magic!
 

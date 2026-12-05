@@ -107,7 +107,7 @@ object OstrichForwardsPropSpecification
 
   property("Test Simple Replace") = {
     fwdsResSimpleReplace match {
-      case Seq(AddAxiom(assumptions, SingleAtom(newConstraint), _))
+      case Seq(AddAxiom(assumptions, SingleAtom(newConstraint), _, _))
         if assumptions.toSet == Set(iXinAorB, iYreplaceX) &&
            isCorrectRegex(newConstraint, y,
                           List("b", "d"), List("a", "aa", "c")) => true
@@ -118,7 +118,7 @@ object OstrichForwardsPropSpecification
 
   property("Test Two X Constraints") = {
     fwdsResReplaceTwoCons match {
-      case Seq(AddAxiom(assumptions, SingleAtom(newConstraint), _))
+      case Seq(AddAxiom(assumptions, SingleAtom(newConstraint), _, _))
         if assumptions.toSet == Set(iXinABCstar, iXinABThenCstar, iYreplaceX) &&
            isCorrectRegex(newConstraint, y,
                           List("db", "dbcccc"), List("ab", "abccc", "dd")) => true
@@ -129,8 +129,8 @@ object OstrichForwardsPropSpecification
 
   property("Test Two Fun Apps") = {
     fwdsResTwoFuns match {
-      case Seq(AddAxiom(assumptionsY, SingleAtom(newYConstraint), _),
-               AddAxiom(assumptionsZ, SingleAtom(newZConstraint), _))
+      case Seq(AddAxiom(assumptionsY, SingleAtom(newYConstraint), _, _),
+               AddAxiom(assumptionsZ, SingleAtom(newZConstraint), _, _))
         if assumptionsY.toSet == Set(iXinABCstar, iXinABThenCstar, iYreplaceX) &&
            assumptionsZ.toSet == Set(iXinABCstar, iXinABThenCstar, iZreplaceX) &&
            isCorrectRegex(newYConstraint, y,
